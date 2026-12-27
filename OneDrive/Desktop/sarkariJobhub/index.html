@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SarkariJobAlert Hub - Latest Sarkari Naukri & Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>SarkariJobAlert Hub™</h1>
+        <p>Your Trusted Partner for Sarkari Naukri Since 2019</p>
+    </header>
+
+   <nav class="navbar">
+    <div class="nav-container">
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="#jobs-list">Latest Job</a></li>
+            <li><a href="#admit-list">Admit Card</a></li>
+            <li><a href="#results-list">Result</a></li>
+            <li><a href="#admission-list">Admission</a></li>
+            <li><a href="#syllabus-list">Syllabus</a></li>
+            <li><a href="#answerkey-list">Answer Key</a></li>
+            <li class="dropdown">
+    <a href="javascript:void(0)" class="dropdown-toggle" onclick="toggleDropdown(event)">
+        More <i class="fas fa-chevron-down" style="font-size: 0.65rem;"></i>
+    </a>
+    <ul class="dropdown-menu">
+        <li><a href="#iti-list">10th / ITI Jobs</a></li>
+        <li><a href="#outsourcing-list">Outsourcing Jobs</a></li>
+        <li><a href="#documents-list">Documents</a></li>
+        <li><a href="index.html#syllabus-list">Syllabus</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Disclaimer</a></li>
+    </ul>
+</li>
+        </ul>
+        <!-- Search Icon & Box -->
+         <div class="search-wrapper">
+            <div class="search-icon" onclick="toggleSearch()">
+                 <i class="fas fa-search"></i>
+            </div>
+         </div>
+    </div>
+    </nav>
+
+    <main class="container">
+        
+        <div class="top-banner">
+            <a href="#jobs-list" class="live-badge" style="text-decoration:none;">
+                <span class="dot"></span> LIVE UPDATES
+            </a>
+                
+            
+            <a href="https://whatsapp.com/channel/0029VbDzWIu0wajw1vt8nJ2q" target="_blank" class="whatsapp-btn">
+                <i class="fab fa-whatsapp" style="font-size: 1rem;"></i> Join WhatsApp Channel
+            </a>
+        </div>
+
+
+        <!-- SEARCH OVERLAY -->
+         <div id="searchModal" class="search-modal">
+            <div class="search-box">
+                <div class="search-input-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search Jobs, Results, Admit Card..." onkeyup="liveSearch()">
+                    <button onclick="toggleSearch()"><i class="fas fa-times"></i></button>
+                </div>
+                <ul id="searchResults" class="search-results"></ul>
+            </div>
+         </div>
+
+       <!-- HIGHLIGHT GRID (Clickable) -->
+                <div class="highlight-grid">
+             <a href="details.html?id=cm-kamal-yojana-2026" class="highlight-card c-red" style="text-decoration:none;">
+                CM Kamal Yojana Online Form 2026<span></span>
+             </a>
+             <a href="details.html?id=meditation-crack-exams" class="highlight-card c-orange" style="text-decoration:none;">
+                Daily 5 Minutes Meditation<span>& Crack Exams</span>
+             </a>
+             <a href="details.html?id=ssc-chsl-admit-2026" class="highlight-card c-pink" style="text-decoration:none;">
+                 SSC CHSL 10+2 Tier-I<span>Admit Card 2026</span>
+             </a>
+             <a href="details.html?id=jeecup-2027" class="highlight-card c-blue" style="text-decoration:none;">
+                UP Polytechnic JEECUP<span>Admission Form 2027</span>
+             </a>
+             <a href="details.html?id=up-police-constable-2027" class="highlight-card c-olive" style="text-decoration:none;">
+                UP Police Constable Form<span>(2954 Posts)</span>
+             </a>
+             <a href="details.html?id=assam-rifles-tradesman-2026" class="highlight-card c-cyan" style="text-decoration:none;">
+                Assam Rifles Technical<span>/ Tradesman Form</span>
+             </a>
+             <a href="details.html?id=up-anganwadi-2026" class="highlight-card c-maroon" style="text-decoration:none;">
+                UP Anganwadi Bharti<span>Online Form 2026</span>
+             </a>
+             <a href="details.html?id=indian-navy-btech-2027" class="highlight-card c-green" style="text-decoration:none;">
+                Indian Navy 10+2 B.Tech<span>Cadet Entry July 2027</span>
+             </a>
+        </div>
+
+        <!-- ROW 1 -->
+        <!-- <div class="main-grid">
+            <div class="card">
+                <div class="card-header">Results</div>
+                <ul class="card-list" id="results-list"></ul>
+                <div class="card-footer"><button class="view-more">View More</button></div>
+            </div>
+            <div class="card">
+                <div class="card-header">Admit Cards</div>
+                <ul class="card-list" id="admit-list"></ul>
+                <div class="card-footer"><button class="view-more">View More</button></div>
+            </div>
+            <div class="card">
+                <div class="card-header">Latest Jobs</div>
+                <ul class="card-list" id="jobs-list"></ul>
+                <div class="card-footer"><button class="view-more">View More</button></div>
+            </div>
+        </div> -->
+
+        <!-- ROW 2 -->
+        <!-- <div class="secondary-grid">
+            <div class="card">
+                <div class="card-header">Answer Key</div>
+                <ul class="card-list" id="answerkey-list"></ul>
+                <div class="card-footer"><button class="view-more">View More</button></div>
+            </div>
+            <div class="card">
+                <div class="card-header">Documents</div>
+                <ul class="card-list" id="documents-list"></ul>
+                <div class="card-footer"><button class="view-more">View More</button></div>
+            </div>
+            <div class="card">
+                <div class="card-header">Admission</div>
+                <ul class="card-list" id="admission-list"></ul>
+                <div class="card-footer"><button class="view-more">View More</button></div>
+            </div>
+        </div> -->
+
+        <!-- ROW 3 -->
+        <!-- <div class="secondary-grid">
+            <div class="card">
+                <div class="card-header">10th/ITI Jobs</div>
+                <ul class="card-list" id="iti-list"></ul>
+                <div class="card-footer"><button class="view-more">View More</button></div>
+            </div>
+            <div class="card">
+                <div class="card-header">Outsourcing Jobs</div>
+                <ul class="card-list" id="outsourcing-list"></ul>
+                <div class="card-footer"><button class="view-more">View More</button></div>
+            </div>
+            <div class="card">
+                <div class="card-header">Syllabus</div>
+                <ul class="card-list" id="syllabus-list"></ul>
+                <div class="card-footer"><button class="view-more">View More</button></div>
+            </div>
+        </div> -->
+
+        <!-- ALL CARDS COMBINED GRID -->
+<div class="all-cards-grid">
+
+    <!-- Card 1: Results -->
+    <div class="card">
+        <div class="card-header">Results</div>
+        <ul class="card-list" id="results-list"></ul>
+        <div class="card-footer"><button class="view-more">View More</button></div>
+    </div>
+
+    <!-- Card 2: Admit Cards -->
+    <div class="card">
+        <div class="card-header">Admit Cards</div>
+        <ul class="card-list" id="admit-list"></ul>
+        <div class="card-footer"><button class="view-more">View More</button></div>
+    </div>
+
+    <!-- Card 3: Latest Jobs -->
+    <div class="card">
+        <div class="card-header">Latest Jobs</div>
+        <ul class="card-list" id="jobs-list"></ul>
+        <div class="card-footer"><button class="view-more">View More</button></div>
+    </div>
+
+    <!-- Card 4: Answer Key -->
+    <div class="card">
+        <div class="card-header">Answer Key</div>
+        <ul class="card-list" id="answerkey-list"></ul>
+        <div class="card-footer"><button class="view-more">View More</button></div>
+    </div>
+
+    <!-- Card 5: Documents -->
+    <div class="card">
+        <div class="card-header">Documents</div>
+        <ul class="card-list" id="documents-list"></ul>
+        <div class="card-footer"><button class="view-more">View More</button></div>
+    </div>
+
+    <!-- Card 6: Admission -->
+    <div class="card">
+        <div class="card-header">Admission</div>
+        <ul class="card-list" id="admission-list"></ul>
+        <div class="card-footer"><button class="view-more">View More</button></div>
+    </div>
+
+    <!-- Card 7: 10th/ITI Jobs -->
+    <div class="card">
+        <div class="card-header">10th/ITI Jobs</div>
+        <ul class="card-list" id="iti-list"></ul>
+        <div class="card-footer"><button class="view-more">View More</button></div>
+    </div>
+
+    <!-- Card 8: Outsourcing Jobs -->
+    <div class="card">
+        <div class="card-header">Outsourcing Jobs</div>
+        <ul class="card-list" id="outsourcing-list"></ul>
+        <div class="card-footer"><button class="view-more">View More</button></div>
+    </div>
+
+    <!-- Card 9: Syllabus -->
+    <div class="card">
+        <div class="card-header">Syllabus</div>
+        <ul class="card-list" id="syllabus-list"></ul>
+        <div class="card-footer"><button class="view-more">View More</button></div>
+    </div>
+
+</div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Copyright © 2019 - 2026 | <a href="index.html">Home</a> | <a href="#">Contact</a> | <a href="#">Privacy Policy</a> | <a href="#">Disclaimer</a></p>
+        <p class="brand">SarkariJobAlert Hub™ (Since 2019)</p>
+    </footer>
+
+    <script src="js/home-data.js"></script>
+    <script src="js/home-script.js"></script>
+</body>
+</html>
