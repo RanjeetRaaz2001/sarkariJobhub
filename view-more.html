@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Jobs | SarkariJobAlert Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .more-page-wrapper {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .more-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+        .more-header {
+            background: #8b0000;
+            color: #fff;
+            padding: 16px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .more-list {
+            list-style: none;
+            padding: 10px 0;
+        }
+        .more-list li {
+            padding: 0 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .more-list li:last-child {
+            border-bottom: none;
+        }
+        .more-list li a {
+            color: #0000ee;
+            text-decoration: underline;
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 0;
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        .more-list li a::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background-color: #8b0000;
+            border-radius: 50%;
+            margin-right: 12px;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+        .more-list li a:hover {
+            color: #b91c1c;
+        }
+        .back-link-bar {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>GovtJobAlert Hub™</h1>
+        <p>Your Trusted Partner for Sarkari Naukri Since 2009</p>
+    </header>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#jobs-list">Latest Job</a></li>
+                <li><a href="index.html#admit-list">Admit Card</a></li>
+                <li><a href="index.html#results-list">Result</a></li>
+                <li><a href="index.html#admission-list">Admission</a></li>
+                <li><a href="index.html#syllabus-list">Syllabus</a></li>
+                <li><a href="index.html#answerkey-list">Answer Key</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="more-page-wrapper">
+        <div class="back-link-bar">
+            <a href="index.html" style="display:inline-flex; align-items:center; gap:8px; background:#1e3a8a; color:#fff; padding:8px 16px; border-radius:6px; text-decoration:none; font-family:Poppins,sans-serif; font-size:0.9rem;">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+
+        <div class="more-card">
+            <div class="more-header" id="category-title">All Jobs</div>
+            <ul class="more-list" id="full-list"></ul>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Copyright © 2009 - 2026 | <a href="index.html">Home</a> | <a href="#">Contact</a> | <a href="#">Privacy Policy</a> | <a href="#">Disclaimer</a></p>
+        <p class="brand">GovtJobAlert Hub™ (Since 2009)</p>
+    </footer>
+
+    <script src="js/home-data.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get("cat");
+        const titleEl = document.getElementById("category-title");
+        const listEl = document.getElementById("full-list");
+
+        const categoryNames = {
+            results: "All Results",
+            admitCards: "All Admit Cards",
+            latestJobs: "All Latest Jobs",
+            answerKey: "All Answer Keys",
+            documents: "All Documents",
+            admission: "All Admissions",
+            itiJobs: "All 10th / ITI Jobs",
+            outsourcingJobs: "All Outsourcing Jobs",
+            syllabus: "All Syllabus"
+        };
+
+        if (category && homeData[category]) {
+            titleEl.textContent = categoryNames[category] || "All Jobs";
+            let html = "";
+            homeData[category].forEach(item => {
+                html += `<li><a href="${item.link}">${item.title}</a></li>`;
+            });
+            listEl.innerHTML = html;
+        } else {
+            titleEl.textContent = "Category Not Found";
+            listEl.innerHTML = `<li><p style="padding:15px; text-align:center;">No data found for this category.</p></li>`;
+        }
+    </script>
+</body>
+</html>
